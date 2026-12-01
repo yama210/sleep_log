@@ -1,15 +1,12 @@
 FROM ruby:3.4.13-bookworm
 
-ARG RAILS_VERSION=8.1.4.1
-
 RUN apt-get update -qq \
     && apt-get install --no-install-recommends -y default-libmysqlclient-dev default-mysql-client libvips pkg-config \
-    && rm -rf /var/lib/apt/lists/* \
-    && gem install rails -v "${RAILS_VERSION}" --no-document
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
-# Keep app gems in a volume, separate from the Rails generator in the image.
+# Keep app gems in the Compose volume.
 ENV BUNDLE_PATH=/bundle
 
 EXPOSE 3000

@@ -1,24 +1,31 @@
-# README
+# sleep_log
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+睡眠を記録し、AIによる分析と提案を受けるためのアプリです。現在は開発環境の構築まで完了しています。
 
-Things you may want to cover:
+開発環境は Ruby 3.4.13、Rails 8.1.4.1、MySQL 8.4系です。RubyとRailsはコンテナ内で動きます。
 
-* Ruby version
+## 初回セットアップ
 
-* System dependencies
+Docker DesktopをLinuxコンテナモードで起動し、リポジトリのルートでPowerShellから実行します。
 
-* Configuration
+```powershell
+docker compose up -d --build
+```
 
-* Database creation
+イメージをビルドし、RailsとMySQLを起動します。Railsは起動時に必要なGemをインストールし、DBを準備します。`docker compose logs -f rails` で起動を確認してから [http://localhost:3000](http://localhost:3000) を開きます。
 
-* Database initialization
+## 日常の開発
 
-* How to run the test suite
+| 操作 | コマンド |
+| --- | --- |
+| 起動 | `docker compose up -d` |
+| 停止 | `docker compose down` |
+| Railsのログ | `docker compose logs -f rails` |
+| マイグレーション | `docker compose exec rails bin/rails db:migrate` |
+| テスト | `docker compose exec rails bin/rails test` |
+| Railsコンソール | `docker compose exec rails bin/rails console` |
+| 開発イメージの再ビルド | `docker compose up -d --build` |
 
-* Services (job queues, cache servers, search engines, etc.)
+VS CodeやCodexではPC側のフォルダを開きます。保存したコードはコンテナに反映されます。
 
-* Deployment instructions
-
-* ...
+`docker compose down` の後も、MySQLのデータとインストール済みのGemはDockerボリュームに残ります。`docker compose down -v` を実行すると両方が削除されます。ComposeのDB認証情報はローカル開発専用です。
