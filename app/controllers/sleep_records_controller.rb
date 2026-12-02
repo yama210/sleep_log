@@ -1,4 +1,8 @@
 class SleepRecordsController < ApplicationController
+  def index
+    @sleep_records = SleepRecord.order(sleep_date: :desc, slept_at: :desc, id: :desc)
+  end
+
   def new
     @sleep_record = SleepRecord.new(sleep_date: Date.current)
   end

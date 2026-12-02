@@ -34,6 +34,19 @@ RSpec.describe "Sleep records", type: :request do
 
     follow_redirect!
     expect(response.parsed_body.at_css("[role=status]").text).to eq("睡眠記録を登録しました。")
+    expect(response.parsed_body.css("tbody tr td").map(&:text)).to eq(
+      [ "2026-12-01", "2026-11-30 23:30", "2026-12-01 07:00", "2", "3", record_attributes[:notes] ]
+    )
+  end
+
+  it "lists records by newest record date first" do
+    SleepRecord.create!(record_attributes)
+    SleepRecord.create!(record_attributes.merge(sleep_date: "2026-11-30"))
+
+    get root_path
+
+    expect(response).to have_http_status(:ok)
+    expect(response.parsed_body.css("tbody tr td:first-child").map(&:text)).to eq([ "2026-12-01", "2026-11-30" ])
   end
 
   it "rejects a backwards sleep interval and an out-of-range sleepiness rating" do
