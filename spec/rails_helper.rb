@@ -1,0 +1,11 @@
+ENV["RAILS_ENV"] ||= "test"
+abort "Run RSpec with RAILS_ENV=test" unless ENV["RAILS_ENV"] == "test"
+
+require_relative "../config/environment"
+require "rspec/rails"
+
+ActiveRecord::Migration.maintain_test_schema!
+
+RSpec.configure do |config|
+  config.use_transactional_fixtures = true
+end
