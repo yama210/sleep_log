@@ -1,0 +1,48 @@
+<main>
+  <h1>睡眠記録を登録</h1>
+
+  <% if notice %>
+    <p role="status"><%= notice %></p>
+  <% end %>
+
+  <% if @sleep_record.errors.any? %>
+    <div role="alert">
+      <p>入力内容を確認してください。</p>
+      <ul>
+        <% @sleep_record.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= form_with model: @sleep_record do |form| %>
+    <p>
+      <%= form.label :sleep_date, "記録日" %><br>
+      <%= form.date_field :sleep_date, required: true %>
+    </p>
+    <p>就寝と起床はそれぞれ実際の日付と時刻を入力してください（日本時間）。</p>
+    <p>
+      <%= form.label :slept_at, "就寝日時" %><br>
+      <%= form.datetime_local_field :slept_at, required: true %>
+    </p>
+    <p>
+      <%= form.label :woke_at, "起床日時" %><br>
+      <%= form.datetime_local_field :woke_at, required: true %>
+    </p>
+    <p>眠気は1（ほとんどない）〜5（とても強い）で選んでください。</p>
+    <p>
+      <%= form.label :morning_sleepiness, "起床時の眠気" %><br>
+      <%= form.select :morning_sleepiness, SleepRecord::SLEEPINESS_LEVELS.to_a, { include_blank: "選択してください" }, required: true %>
+    </p>
+    <p>
+      <%= form.label :daytime_sleepiness, "日中の眠気" %><br>
+      <%= form.select :daytime_sleepiness, SleepRecord::SLEEPINESS_LEVELS.to_a, { include_blank: "選択してください" }, required: true %>
+    </p>
+    <p>
+      <%= form.label :notes, "メモ（任意）" %><br>
+      <%= form.text_area :notes, rows: 4, maxlength: 2000 %>
+    </p>
+    <%= form.submit "登録する" %>
+  <% end %>
+</main>
