@@ -14,7 +14,7 @@
     </div>
   <% end %>
 
-  <%= form_with model: @sleep_record do |form| %>
+  <%= form_with model: @sleep_record, data: { turbo_confirm: "この内容で睡眠記録を登録しますか？" } do |form| %>
     <p>
       <%= form.label :sleep_date, "記録日" %><br>
       <%= form.date_field :sleep_date, required: true %>
