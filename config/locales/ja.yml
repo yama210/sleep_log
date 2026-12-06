@@ -1,0 +1,14 @@
+ja:
+  activerecord:
+    attributes:
+      sleep_record:
+        sleep_date: 記録日
+        slept_at: 就寝日時
+        woke_at: 起床日時
+        morning_sleepiness: 起床時の眠気
+        daytime_sleepiness: 日中の眠気
+        notes: メモ
+  errors:
+    format: "%{attribute}%{message}"
+    messages:
+      blank: を入力してください
