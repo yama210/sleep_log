@@ -22,7 +22,7 @@ docker compose up -d --build
 | 停止 | `docker compose down` |
 | Railsのログ | `docker compose logs -f rails` |
 | マイグレーション | `docker compose exec rails bin/rails db:migrate` |
-| テスト | `docker compose exec rails bin/rails test` |
+| テスト | `docker compose exec -e RAILS_ENV=test rails bundle exec rspec` |
 | Railsコンソール | `docker compose exec rails bin/rails console` |
 | 開発イメージの再ビルド | `docker compose up -d --build` |
 
